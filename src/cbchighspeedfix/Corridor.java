@@ -3,7 +3,11 @@ package cbchighspeedfix;
 /** Enumerate columns touched by a horizontal projection clipped to the build slab. */
 public final class Corridor {
     private Corridor() {}
-    public interface Visit { boolean check(int x, int z); }
+    public interface Visit {
+        boolean check(int x, int z);
+        // A partial scan can only reject a step, never authorize movement.
+        default boolean stop() { return false; }
+    }
     private static int column(double coordinate) {
         return (int)Math.floor(coordinate / 16.0);
     }
@@ -30,6 +34,7 @@ public final class Corridor {
         int sx = Integer.compare(tx,cx), sz = Integer.compare(tz,cz);
         boolean ready = visit.check(cx,cz);
         while (cx != tx || cz != tz) {
+            if (!ready && visit.stop()) return false;
             double fx = cx == tx ? Double.POSITIVE_INFINITY : ((cx+(sx>0?1:0))*16.0-ax)/(bx-ax);
             double fz = cz == tz ? Double.POSITIVE_INFINITY : ((cz+(sz>0?1:0))*16.0-az)/(bz-az);
             if (Math.abs(fx-fz) <= 1e-10) {

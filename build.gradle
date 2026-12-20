@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'cbchighspeedfix'
-version = '0.2.0-mc1.21.1'
+version = '0.3.0-mc1.21.1'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 sourceSets.main.java.setSrcDirs(['src'])
 sourceSets.main.resources.setSrcDirs(['resources'])

@@ -32,7 +32,7 @@ public class FlightTest {
             }
         }
         System.out.println("PASS: ceiling, return, exact seams, 30 km, 5000 reversible rays and 5005000 samples");
-        Requests q = new Requests();
+        Requests q = new Requests(48);
         Map<Long,Integer> issued = new HashMap<>();
         int[] tick={0}, fresh={0}, calls={0};
         boolean all=false;
@@ -43,17 +43,17 @@ public class FlightTest {
             for(int j=0;j<8;j++)for(long k=0;k<1876;k++)
                 all &= q.need(k,id->{calls[0]++;return issued.containsKey(id)&&tick[0]-issued.get(id)>=10;},
                             id->check(issued.containsKey(id)));
-            q.flush(6,id->{check(issued.putIfAbsent(id,tick[0])==null);fresh[0]++;});
+            q.flush(6,id->{check(issued.putIfAbsent(id,tick[0])==null);fresh[0]++;},id->check(false));
             check(fresh[0]<=6 && calls[0]==1876);
             if(tick[0]==9)check(issued.size()==48);
         }
         check(all && issued.size()==1876);
         q.begin();
         q.need(-1,id->false,id->check(false));
-        q.flush(0,id->check(false));
-        for(int i=0;i<45;i++){q.begin();q.flush(6,id->check(false));}
+        q.flush(0,id->check(false),id->check(false));
+        for(int i=0;i<45;i++){q.begin();q.flush(6,id->check(false),id->{});}
         check(!q.need(0,id->false,id->check(false)));
-        q.flush(6,id->check(id==0));
+        q.flush(6,id->check(id==0),id->check(false));
         System.out.println("PASS: shared cold paths, expiry, stale cancellation, request and backlog limits");
     }
 }

@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="cbchighspeedfix"
-version="0.2.0"
+version="0.3.0"
 displayName="CBC High Speed Fix"
 description="Keep CBC rounds active outside simulation distance, prepare flight paths below the ceiling and align high-speed collision sweeps with motion."
 [[mixins]]
