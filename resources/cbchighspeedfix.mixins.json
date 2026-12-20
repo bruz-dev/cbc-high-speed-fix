@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "cbchighspeedfix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["BallisticsMixin","EntityMixin","ServerMixin","TicketMixin","MotionMixin","FuzeMixin","LaunchMixin"],
+  "injectors": {"defaultRequire": 1}
+}
